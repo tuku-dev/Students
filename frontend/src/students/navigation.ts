@@ -33,3 +33,11 @@ export type OpenPanel = (
   student?: Student,
   receiptIndex?: number,
 ) => void
+
+export const coursePage = {
+  label: 'Courses',
+  description:
+    'Select a course name for details or enroll a student at the listed fee.',
+  action: 'Courses',
+} as const
+export type Section = Page | typeof coursePage | null

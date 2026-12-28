@@ -1,3 +1,4 @@
+import { courses } from '../../../shared/courses.ts'
 import type { StudentStore } from './StudentStore.ts'
 import { change } from '../students/change.ts'
 import { today, type Student } from '../../../shared/model.ts'
@@ -24,14 +25,8 @@ export function createDemoStore(): StudentStore {
         action: 'Enroll',
         name,
         phone: '0000000000',
-        course: [
-          'Web Development',
-          'Graphic Design',
-          'Data Science',
-          'UI/UX Design',
-        ][i % 4],
+        course: courses[i % 4].name,
         date: '2025-01-01',
-        fee: '25000',
       },
       'demo' + (101 + i),
     )
@@ -55,7 +50,7 @@ export function createDemoStore(): StudentStore {
             {
               action: 'Payment',
               date: today(),
-              amount: '25000',
+              amount: String(s.fee),
               method: 'UPI',
             },
             'sample' + i,

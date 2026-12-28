@@ -81,6 +81,8 @@ export function StudentTable({
                   ) : (
                     '—'
                   )
+                ) : student.fee === null ? (
+                  <em className="pending">Fee not set</em>
                 ) : (
                   <em className={due(student) ? 'pending' : ''}>
                     {due(student) ? 'Pending' : 'Paid'}

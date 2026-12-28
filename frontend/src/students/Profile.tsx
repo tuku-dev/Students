@@ -18,17 +18,23 @@ export function Profile({
           ? 'Completed'
           : student.progress + '% complete'}
         <br />
-        Due {money(due(student))} of {money(student.fee)}
+        {student.fee === null ? (
+          'Fee not set'
+        ) : (
+          <>
+            Due {money(due(student))} of {money(student.fee)}
+          </>
+        )}
       </div>
       <section>
         {pages.slice(1).map(({ action: a }) => (
           <button
             className="profile-action"
             key={a}
-            disabled={a === 'Payment' && !due(student)}
+            disabled={a === 'Payment' && student.fee !== null && !due(student)}
             onClick={() => open(a)}
           >
-            {a}
+            {a === 'Payment' && student.fee === null ? 'Set fee' : a}
           </button>
         ))}
       </section>

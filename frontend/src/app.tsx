@@ -1,8 +1,9 @@
+import { Catalogue } from './courses/Catalogue.tsx'
 import React from 'react'
 import { Sidebar } from './layout/Sidebar.tsx'
 import { Header } from './layout/Header.tsx'
 import { Icon } from './components/Icon.tsx'
-import { pages, type Page } from './students/navigation.ts'
+import { pages, type Section } from './students/navigation.ts'
 import { Metrics } from './dashboard/Metrics.tsx'
 import { AttendanceChart } from './dashboard/AttendanceChart.tsx'
 import { CourseChart } from './dashboard/CourseChart.tsx'
@@ -11,7 +12,12 @@ import { StudentDialog } from './students/StudentDialog.tsx'
 import { useStudents } from './students/useStudents.ts'
 
 export function App() {
-  const [page, setPage] = React.useState<Page | null>(null)
+  const [page, setPage] = React.useState<Section>(null)
+  const [initialCourse, setInitialCourse] = React.useState('')
+  function enroll(name = '') {
+    setInitialCourse(name)
+    dialog.open('Enroll')
+  }
   const [mobile, setMobile] = React.useState(false)
   const [collapsed, setCollapsed] = React.useState(false)
   const [drawer, setDrawer] = React.useState(false)
@@ -26,7 +32,7 @@ export function App() {
     media.addEventListener('change', update)
     return () => media.removeEventListener('change', update)
   }, [])
-  function select(next: Page | null) {
+  function select(next: Section) {
     setPage(next)
     setDrawer(false)
     window.scrollTo(0, 0)
@@ -70,7 +76,7 @@ export function App() {
               <h1>{page?.label ?? 'Student overview'}</h1>
               {page && <span>{page.description}</span>}
             </div>
-            <button className="primary" onClick={() => dialog.open('Enroll')}>
+            <button className="primary" onClick={() => enroll()}>
               <Icon k="plus" />
               Add student
             </button>
@@ -85,15 +91,21 @@ export function App() {
             </>
           )}
           {!dialog.panel && dialog.error && <p>{dialog.error}</p>}
-          <Directory
-            key={(page?.label ?? 'dashboard') + students.length}
-            page={page ?? pages[0]}
-            students={students}
-            open={dialog.open}
-          />
+          {page?.action === 'Courses' ? (
+            <Catalogue students={students} enroll={enroll} />
+          ) : (
+            <Directory
+              key={(page?.label ?? 'dashboard') + students.length}
+              page={page ?? pages[0]}
+              students={students}
+              open={dialog.open}
+            />
+          )}
         </article>
       </main>
-      {dialog.panel && <StudentDialog {...dialog} />}
+      {dialog.panel && (
+        <StudentDialog {...dialog} initialCourse={initialCourse} />
+      )}
     </div>
   )
 }

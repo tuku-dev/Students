@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- Added a searchable catalogue of 12 ASK Academy courses with course details, tuition and enrollment counts.
+- Prefill the total course fee when enrolling from the catalogue. Administrators can override the amount or defer setting it.
+- Allow enrollment without payment. Generate a receipt only when a positive payment is recorded and distinguish unset fees from paid balances.
+
 ## 1.0.3
 
 ### Admin dashboard

@@ -98,3 +98,41 @@ test('exam scores and course completion respect limits', async () => {
   await request({ ...update, progress: 101 }, 400)
   assert.equal((await request(update)).progress, 100)
 })
+test('enrollment accepts an unset fee and allows setting it later', async () => {
+  for (const fee of [undefined, '']) {
+    const s = await request({ ...enrollment, fee, amount: '' })
+    assert.equal(s.fee, null)
+    assert.deepEqual(s.payments, [])
+    const updated = await request({
+      action: 'Payment',
+      id: s._id,
+      version: s.version,
+      fee: 500,
+    })
+    assert.equal(due(updated), 500)
+    assert.deepEqual(updated.payments, [])
+  }
+})
+test('enrollment only issues a receipt for a valid positive payment', async () => {
+  const free = await request({ ...enrollment, fee: 0, amount: 0 })
+  assert.equal(free.fee, 0)
+  assert.deepEqual(free.payments, [])
+  const paid = await request({ ...enrollment, amount: 150, method: 'Cash' })
+  assert.equal(paid.payments.length, 1)
+  assert.equal(paid.payments[0].balance, 350)
+  assert.equal(due(paid), 350)
+  for (const fee of ['', 0, 100])
+    await request({ ...enrollment, fee, amount: 150, method: 'Cash' }, 400)
+})
+test('catalogue fees use the course total and allow deliberate overrides', async () => {
+  const data = { ...enrollment, course: 'BCC', fee: undefined }
+  const enrolled = await request({ ...data, amount: 600, method: 'Cash' })
+  assert.equal(enrolled.course, 'Basic Computer Course (BCC)')
+  assert.equal(enrolled.fee, 2400)
+  assert.equal(due(enrolled), 1800)
+  assert.equal(enrolled.payments[0].balance, 1800)
+  assert.equal((await request({ ...data, fee: '' })).fee, null)
+  assert.equal((await request({ ...data, fee: 0 })).fee, 0)
+  assert.equal((await request({ ...data, fee: 2100 })).fee, 2100)
+  await request({ ...data, amount: 2401, method: 'UPI' }, 400)
+})

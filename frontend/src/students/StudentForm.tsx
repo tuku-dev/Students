@@ -1,8 +1,11 @@
-import React from 'react'
-import { today, due, type Student } from '../../../shared/model.ts'
+import { courses, findCourse } from '../../../shared/courses.ts'
 import { money } from '../utils/format.ts'
+import React from 'react'
+import { today, type Student } from '../../../shared/model.ts'
+import { PaymentFields } from './PaymentFields.tsx'
 import type { Panel, OpenPanel } from './navigation.ts'
 export type FormProps = {
+  initialCourse?: string
   student?: Student
   panel: Panel
   open: OpenPanel
@@ -12,12 +15,15 @@ export type FormProps = {
 }
 export function StudentForm({
   student,
+  initialCourse = '',
   panel,
   open,
   busy,
   error,
   save,
 }: FormProps) {
+  const [courseName, setCourseName] = React.useState(initialCourse)
+  const course = findCourse(student?.course ?? courseName)
   const [day, setDay] = React.useState(today)
   return (
     <form key={panel} onSubmit={save}>
@@ -33,12 +39,33 @@ export function StudentForm({
           </label>
           <label>
             Course
-            <input name="course" required maxLength={80} />
+            <select
+              required
+              name={courseName === 'custom' ? undefined : 'course'}
+              value={courseName}
+              onChange={(e) => setCourseName(e.target.value)}
+            >
+              <option value="">Select a course</option>
+              {courses.map((c) => (
+                <option key={c.name} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+              <option value="custom">Other course</option>
+            </select>
+            {course && (
+              <small>
+                {course.months} months · {money(course.total)} total
+                {course.provisional ? ' (provisional)' : ''}
+              </small>
+            )}
           </label>
-          <label>
-            Total fee (₹)
-            <input name="fee" type="number" min="0" required />
-          </label>
+          {courseName === 'custom' && (
+            <label>
+              Course name
+              <input name="course" required maxLength={80} />
+            </label>
+          )}
         </>
       )}
       {panel !== 'Progress' && (
@@ -81,28 +108,12 @@ export function StudentForm({
           />
         </label>
       )}
-      {panel === 'Payment' && student && (
-        <>
-          <label>
-            Amount (balance {money(due(student))})
-            <input
-              type="number"
-              name="amount"
-              min="1"
-              max={due(student)}
-              required
-            />
-          </label>
-          <label>
-            Method
-            <select name="method">
-              <option>UPI</option>
-              <option>Cash</option>
-              <option>Card</option>
-              <option>Bank transfer</option>
-            </select>
-          </label>
-        </>
+      {(panel === 'Enroll' || panel === 'Payment') && (
+        <PaymentFields
+          key={course?.name ?? courseName}
+          student={student}
+          suggestedFee={course?.total}
+        />
       )}
       {panel === 'Result' && (
         <>
@@ -137,7 +148,9 @@ export function StudentForm({
         </button>
         <button className="primary" disabled={busy}>
           {panel === 'Payment'
-            ? 'Save & generate receipt'
+            ? student?.fee === null
+              ? 'Save fee and any payment'
+              : 'Save & generate receipt'
             : student
               ? 'Save changes'
               : 'Enroll student'}

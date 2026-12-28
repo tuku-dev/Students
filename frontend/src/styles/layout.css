@@ -131,10 +131,12 @@ nav button:focus-visible {
   background: transparent;
   color: #f2f5f7;
 }
-nav button[aria-current="page"] {
+nav button[aria-current='page'] {
   background: linear-gradient(#334556, #2c4257);
   color: #f2f5f7;
-  box-shadow: inset -5px 0 var(--accent), 0 1px 0 #0004;
+  box-shadow:
+    inset -5px 0 var(--accent),
+    0 1px 0 #0004;
 }
 nav button:focus-visible {
   outline-color: var(--accent);

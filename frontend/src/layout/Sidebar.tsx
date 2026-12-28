@@ -1,16 +1,16 @@
 import React from 'react'
 import { Icon } from '../components/Icon.tsx'
-import { pages, type Page } from '../students/navigation.ts'
+import { pages, coursePage, type Section } from '../students/navigation.ts'
 export function Sidebar({
   page,
   onSelect,
   demo,
 }: {
-  page: Page | null
-  onSelect: (page: Page | null) => void
+  page: Section
+  onSelect: (page: Section) => void
   demo: boolean
 }) {
-  function item(target: Page | null) {
+  function item(target: Section) {
     const label = target?.label ?? 'Dashboard'
     return (
       <button
@@ -20,7 +20,7 @@ export function Sidebar({
         aria-current={page === target ? 'page' : undefined}
         onClick={() => onSelect(target)}
       >
-        <Icon k={label} />
+        <Icon k={target === coursePage ? 'cap' : label} />
         <span>{label}</span>
       </button>
     )
@@ -40,6 +40,7 @@ export function Sidebar({
         {item(pages[1])}
         {item(pages[2])}
         <small>Academics</small>
+        {item(coursePage)}
         {item(pages[3])}
         {item(pages[4])}
       </nav>

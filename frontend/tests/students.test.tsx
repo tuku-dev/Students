@@ -1,3 +1,5 @@
+import { Catalogue } from '../src/courses/Catalogue.tsx'
+import { courses } from '../../shared/courses.ts'
 import React from 'react'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -95,4 +97,53 @@ test('course distribution groups students by course', () => {
   assert.match(html, /Math<\/span><b>2/)
   assert.match(html, /History<\/span><b>1/)
   assert.match(render(<CourseChart students={[]} />), /Add a student/)
+})
+test('enrollment leaves both fee and payment optional and unset fees editable', () => {
+  const html = render(
+    <StudentDialog {...props} panel="Enroll" student={undefined} />,
+  )
+  for (const name of ['fee', 'amount']) {
+    const field = html.match(
+      new RegExp('<input[^>]*name="' + name + '"[^>]*>'),
+    )?.[0]
+    assert.ok(field)
+    assert.doesNotMatch(field, /required/)
+  }
+  const unset = { ...student, fee: null, payments: [] }
+  const profile = render(
+    <StudentDialog {...props} student={unset} panel="Profile" />,
+  )
+  assert.match(profile, /Set fee/)
+  const table = render(
+    <Directory students={[unset]} page={pages[0]} open={props.open} />,
+  )
+  assert.match(table, /Fee not set/)
+  assert.doesNotMatch(table, />Paid</)
+})
+
+test('course catalogue displays total fees and only published monthly rates', () => {
+  const html = render(<Catalogue students={[]} enroll={() => {}} />)
+  assert.equal(courses.length, 12)
+  assert.equal(new Set(courses.map((c) => c.name)).size, courses.length)
+  for (const course of courses) {
+    assert.ok(html.includes(course.name))
+    if (course.monthly !== null)
+      assert.equal(course.monthly * course.months, course.total)
+  }
+  assert.match(html, /₹5,800/)
+  assert.match(html, /Not listed/)
+  assert.match(html, /Provisional/)
+})
+test('enroll from a course preselects the full fee without requiring payment', () => {
+  const html = render(
+    <StudentDialog
+      {...props}
+      student={undefined}
+      initialCourse="Basic Computer Course (BCC)"
+      panel="Enroll"
+    />,
+  )
+  assert.match(html, /<option[^>]*selected[^>]*>Basic Computer Course/)
+  assert.match(html, /<input[^>]*name="fee"[^>]*value="2400"/)
+  assert.doesNotMatch(html, /<input[^>]*name="amount"[^>]*required/)
 })

@@ -4,7 +4,7 @@ export type Student = {
   phone: string
   course: string
   joined: string
-  fee: number
+  fee: number | null
   progress: number
   attendance: Record<string, string>
   payments: {
@@ -22,7 +22,7 @@ export const today = () =>
     new Date(),
   )
 export const due = (s: Student) =>
-  s.fee - s.payments.reduce((a, p) => a + p.amount, 0)
+  (s.fee ?? 0) - s.payments.reduce((a, p) => a + p.amount, 0)
 export const rate = (s: Student) => {
   const days = Object.values(s.attendance)
   return days.length

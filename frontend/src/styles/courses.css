@@ -1,0 +1,36 @@
+.catalogue tr {
+  cursor: default;
+}
+.catalogue td:first-child {
+  white-space: normal;
+  min-width: 235px;
+  max-width: 430px;
+}
+.catalogue summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--navy);
+}
+.catalogue summary::marker {
+  color: var(--action);
+}
+.catalogue details p {
+  color: var(--muted);
+  margin: 6px 0;
+}
+.catalogue td button.primary {
+  color: white;
+  background: var(--action);
+  padding: 7px 13px;
+  font-size: 13px;
+}
+.catalogue td button.primary:hover {
+  background: var(--action-hover);
+}
+.catalogue td:last-child {
+  padding-right: 18px;
+}
+form label select {
+  min-width: 0;
+  width: 100%;
+}

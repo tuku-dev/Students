@@ -1,3 +1,5 @@
+import { findCourse } from '../../../shared/courses.ts'
+import { randomUUID } from 'node:crypto'
 import { today, due, type Student } from '../../../shared/model.ts'
 export function change(
   old: Student | undefined,
@@ -29,23 +31,52 @@ export function change(
     )
     return d
   }
+  function recordPayment(student: Student, optional: boolean) {
+    const amount =
+      optional && !String(data.amount ?? '').trim()
+        ? 0
+        : num('amount', 1e8, optional ? 0 : 1)
+    if (!amount) return
+    check(
+      student.fee !== null,
+      'Enter the course fee before recording a payment',
+    )
+    const balance = due(student) - amount
+    check(balance >= 0, 'Payment exceeds the outstanding fee')
+    student.payments.unshift({
+      id: old ? id : randomUUID(),
+      date: date(),
+      amount,
+      method: field('method'),
+      balance,
+    })
+  }
   if (!old) {
     check(data.action === 'Enroll', 'Student unavailable')
     const phone = field('phone').replace(/[ +()-]/g, '')
     check(/^\d{10,15}$/.test(phone), 'Use 10–15 phone digits')
-    return {
+    const name = field('course')
+    const course = findCourse(name)
+    const student: Student = {
       _id: id,
       name: field('name'),
       phone: phone.length === 10 ? '91' + phone : phone,
-      course: field('course'),
+      course: course?.name ?? name,
       joined: date(),
-      fee: num('fee', 1e8),
+      fee:
+        data.fee === undefined
+          ? (course?.total ?? null)
+          : String(data.fee ?? '').trim()
+            ? num('fee', 1e8)
+            : null,
       progress: 0,
       attendance: {},
       payments: [],
       results: [],
       version: 0,
     }
+    recordPayment(student, true)
+    return student
   }
   const s = structuredClone(old)
   s.version++
@@ -55,14 +86,9 @@ export function change(
       s.attendance[date()] = data.status
       break
     case 'Payment': {
-      const amount = num('amount', due(s), 1)
-      s.payments.unshift({
-        id,
-        date: date(),
-        amount,
-        method: field('method'),
-        balance: due(s) - amount,
-      })
+      const settingFee = s.fee === null
+      if (settingFee) s.fee = num('fee', 1e8)
+      recordPayment(s, settingFee)
       break
     }
     case 'Progress':

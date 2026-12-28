@@ -49,7 +49,8 @@ export function useStudents() {
           ? current.map((item) => (item._id === saved._id ? saved : item))
           : [saved, ...current],
       )
-      open(panel === 'Payment' ? 'Receipt' : 'Profile', saved)
+      const received = saved.payments.length > (student?.payments.length ?? 0)
+      open(received ? 'Receipt' : 'Profile', saved)
     } catch (error) {
       setError(
         error instanceof RequestError
