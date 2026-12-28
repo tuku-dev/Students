@@ -147,6 +147,13 @@ header > svg {
 .right {
   margin-left: auto;
 }
+.version {
+  border-left: 1px solid #dfe3eb;
+  padding-left: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5944dc;
+}
 article {
   width: 92%;
   max-width: 1400px;
@@ -390,8 +397,11 @@ p {
   strong {
     height: 60px;
   }
-  aside > small,
   header {
+    height: 42px;
+  }
+  aside > small,
+  header > :not(.right) {
     display: none;
   }
   footer {

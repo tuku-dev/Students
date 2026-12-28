@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { today, due, rate, type Student } from '../../shared/model.ts'
+import app from '../../package.json' with { type: 'json' }
 import './style.css'
 const api = 'http://127.0.0.1:3000/api'
 const paths = {
@@ -183,10 +184,11 @@ export function App() {
         <header>
           <span>Workspace</span>
           <Icon k="arrow" />
-          {pages[page]}
+          <b>{pages[page]}</b>
           <span className="right">
             <Icon k="Attendance" />
             {date(today())}
+            <span className="version">v{app.version}</span>
           </span>
         </header>
         <article>
