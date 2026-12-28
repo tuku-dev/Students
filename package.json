@@ -8,11 +8,13 @@
     "build": "npm --prefix frontend run build",
     "test": "npm --prefix backend test",
     "check": "tsc --noEmit",
-    "format": "prettier --write frontend/src backend/src backend/tests shared dev.mjs frontend/serve.mjs"
+    "format": "prettier --write frontend/src backend/src backend/tests shared dev.mjs frontend/serve.mjs",
+    "version:patch": "npm version patch --no-git-tag-version --ignore-scripts"
   },
   "devDependencies": {
     "@types/node": "^24",
-    "typescript": "^5.9",
-    "prettier": "^3"
-  }
+    "prettier": "^3",
+    "typescript": "^5.9"
+  },
+  "version": "1.0.0"
 }

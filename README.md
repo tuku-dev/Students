@@ -58,3 +58,7 @@ Both servers bind to loopback. Anyone with local access can read and change all 
 ## Checks
 
 Run `npm test` for in-memory API tests, `npm run check` for TypeScript checks and `npm run format` for Prettier. To verify persistence, enroll a fictional student in MongoDB mode, restart the API and refresh the directory.
+
+## Versioning
+
+The root `package.json` holds the app version. Each push to `main` triggers GitHub Actions to run `npm run version:patch` once, even when the push contains multiple commits. For example, `1.0.0` becomes `1.0.1`. The workflow commits the change using the built-in GitHub token. Pull the latest `main` before starting new work to include the automated commit.
