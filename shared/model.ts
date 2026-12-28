@@ -1,3 +1,4 @@
+import type { Installment } from './installments.ts'
 export type Student = {
   _id: string
   name: string
@@ -5,6 +6,7 @@ export type Student = {
   course: string
   joined: string
   fee: number | null
+  installments?: Installment[]
   progress: number
   attendance: Record<string, string>
   payments: {

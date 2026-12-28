@@ -1,7 +1,29 @@
+import { nextInstallment } from '../../../shared/installments.ts'
+import { money, date } from '../utils/format.ts'
 import React from 'react'
 import { Icon } from '../components/Icon.tsx'
 import type { Page, OpenPanel } from './navigation.ts'
 import { today, due, rate, type Student } from '../../../shared/model.ts'
+
+function FeeStatus({ student }: { student: Student }) {
+  if (student.fee === null) return <em className="pending">Fee not set</em>
+  const next = nextInstallment(student)
+  if (next)
+    return (
+      <>
+        <em className="pending">
+          {next.date < today() ? 'Overdue' : 'Installment'} ·{' '}
+          {money(next.remaining)}
+        </em>
+        <small>Due {date(next.date)}</small>
+      </>
+    )
+  return (
+    <em className={due(student) ? 'pending' : ''}>
+      {due(student) ? 'Pending' : 'Paid'}
+    </em>
+  )
+}
 
 export function StudentTable({
   page,
@@ -81,12 +103,8 @@ export function StudentTable({
                   ) : (
                     '—'
                   )
-                ) : student.fee === null ? (
-                  <em className="pending">Fee not set</em>
                 ) : (
-                  <em className={due(student) ? 'pending' : ''}>
-                    {due(student) ? 'Pending' : 'Paid'}
-                  </em>
+                  <FeeStatus student={student} />
                 )}
               </td>
               <td>

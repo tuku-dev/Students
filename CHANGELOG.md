@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5
+
+- Added optional monthly installment plans at enrollment with a deposit, first due date and schedule preview.
+- Track overdue installments and apply partial or advance payments to the oldest outstanding amount first. Receipts include the next installment amount and due date.
+
 ## 1.0.4
 
 - Added a searchable catalogue of 12 ASK Academy courses with course details, tuition and enrollment counts.

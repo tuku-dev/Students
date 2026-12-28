@@ -1,3 +1,7 @@
+import {
+  createSchedule,
+  maxInstallments,
+} from '../../../shared/installments.ts'
 import { findCourse } from '../../../shared/courses.ts'
 import { randomUUID } from 'node:crypto'
 import { today, due, type Student } from '../../../shared/model.ts'
@@ -76,6 +80,14 @@ export function change(
       version: 0,
     }
     recordPayment(student, true)
+    if (data.installmentCount !== undefined || data.firstDue !== undefined) {
+      student.installments = createSchedule(
+        due(student),
+        num('installmentCount', maxInstallments, 1),
+        field('firstDue'),
+        student.joined,
+      )
+    }
     return student
   }
   const s = structuredClone(old)

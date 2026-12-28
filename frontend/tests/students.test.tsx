@@ -147,3 +147,22 @@ test('enroll from a course preselects the full fee without requiring payment', (
   assert.match(html, /<input[^>]*name="fee"[^>]*value="2400"/)
   assert.doesNotMatch(html, /<input[^>]*name="amount"[^>]*required/)
 })
+test('optional plans show the next installment on profile, payment and receipt', () => {
+  const registration = render(
+    <StudentDialog {...props} student={undefined} panel="Enroll" />,
+  )
+  assert.match(registration, /Pay in monthly installments/)
+  assert.doesNotMatch(registration, /name="firstDue"/)
+  const enrolled = {
+    ...student,
+    installments: [
+      { date: '2024-01-01', amount: 100 },
+      { date: '2024-02-01', amount: 100 },
+    ],
+  }
+  const dialog = (panel: 'Profile' | 'Payment' | 'Receipt') =>
+    render(<StudentDialog {...props} student={enrolled} panel={panel} />)
+  assert.match(dialog('Profile'), /₹100 overdue/)
+  assert.match(dialog('Payment'), /name="amount"[^>]*value="100"/)
+  assert.match(dialog('Receipt'), /Next installment: ₹100 due 1 Jan 2024/)
+})

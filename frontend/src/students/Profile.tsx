@@ -1,3 +1,4 @@
+import { PlanHistory } from './Installments.tsx'
 import React from 'react'
 import { Icon } from '../components/Icon.tsx'
 import { date, money } from '../utils/format.ts'
@@ -38,6 +39,7 @@ export function Profile({
           </button>
         ))}
       </section>
+      <PlanHistory student={student} />
       <h4>Payment receipts</h4>
       {!student.payments.length
         ? 'No payments yet'

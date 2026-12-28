@@ -113,6 +113,8 @@ export function StudentForm({
           key={course?.name ?? courseName}
           student={student}
           suggestedFee={course?.total}
+          joined={day}
+          months={course?.months}
         />
       )}
       {panel === 'Result' && (

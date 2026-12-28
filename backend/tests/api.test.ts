@@ -1,3 +1,7 @@
+import {
+  installmentStatus,
+  nextInstallment,
+} from '../../shared/installments.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Readable } from 'node:stream'
@@ -135,4 +139,68 @@ test('catalogue fees use the course total and allow deliberate overrides', async
   assert.equal((await request({ ...data, fee: 0 })).fee, 0)
   assert.equal((await request({ ...data, fee: 2100 })).fee, 2100)
   await request({ ...data, amount: 2401, method: 'UPI' }, 400)
+})
+test('monthly installments preserve total and month-end dates without requiring a deposit', async () => {
+  const student = await request({
+    ...enrollment,
+    date: '2024-01-31',
+    installmentCount: 3,
+    firstDue: '2024-01-31',
+  })
+  assert.deepEqual(student.installments, [
+    { date: '2024-01-31', amount: 167 },
+    { date: '2024-02-29', amount: 167 },
+    { date: '2024-03-31', amount: 166 },
+  ])
+  assert.deepEqual(student.payments, [])
+  assert.equal(due(student), 500)
+})
+test('deposit, partial, advance and final payments settle oldest installments first', async () => {
+  const student = await request({
+    ...enrollment,
+    amount: 100,
+    method: 'Cash',
+    installmentCount: 2,
+    firstDue: today(),
+  })
+  assert.equal(nextInstallment(student)?.remaining, 200)
+  const payment = {
+    action: 'Payment',
+    method: 'UPI',
+    id: student._id,
+    date: today(),
+  }
+  const partial = await request({ ...payment, version: 0, amount: 70 })
+  assert.equal(nextInstallment(partial)?.remaining, 130)
+  const advance = await request({ ...payment, version: 1, amount: 180 })
+  assert.deepEqual(
+    installmentStatus(advance).map((i) => i.remaining),
+    [0, 150],
+  )
+  const final = await request({ ...payment, version: 2, amount: 150 })
+  assert.equal(nextInstallment(final), undefined)
+  assert.equal(
+    nextInstallment(final, partial.payments[0].balance)?.remaining,
+    130,
+  )
+  assert.equal(due(final), 0)
+})
+test('invalid installment schedules cannot enroll a student', async () => {
+  const plan = {
+    ...enrollment,
+    date: '2024-01-01',
+    installmentCount: 2,
+    firstDue: '2024-02-01',
+  }
+  for (const invalid of [
+    { fee: '' },
+    { fee: 1 },
+    { amount: 500, method: 'UPI' },
+    { firstDue: '2023-12-31' },
+    { firstDue: '2024-02-30' },
+    { installmentCount: 0 },
+    { installmentCount: 2.5 },
+    { installmentCount: 37 },
+  ])
+    await request({ ...plan, ...invalid }, 400)
 })

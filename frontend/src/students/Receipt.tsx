@@ -1,3 +1,4 @@
+import { nextInstallment } from '../../../shared/installments.ts'
 import React from 'react'
 import type { Student } from '../../../shared/model.ts'
 import { date, money } from '../utils/format.ts'
@@ -11,6 +12,7 @@ export function Receipt({
   payment: Student['payments'][number]
   open: OpenPanel
 }) {
+  const next = nextInstallment(student, payment.balance)
   const message = [
     'Classfolio • Payment receipt',
     payment.id,
@@ -19,6 +21,14 @@ export function Receipt({
     student.course,
     'Received ' + money(payment.amount) + ' via ' + payment.method,
     'Balance after payment ' + money(payment.balance),
+    ...(next
+      ? [
+          'Next installment: ' +
+            money(next.remaining) +
+            ' due ' +
+            date(next.date),
+        ]
+      : []),
   ].join('\n')
   return (
     <>

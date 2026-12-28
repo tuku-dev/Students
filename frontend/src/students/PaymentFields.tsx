@@ -1,3 +1,6 @@
+import { PlanFields } from './Installments.tsx'
+import { nextInstallment } from '../../../shared/installments.ts'
+import { date } from '../utils/format.ts'
 import React from 'react'
 import { due, type Student } from '../../../shared/model.ts'
 import { money } from '../utils/format.ts'
@@ -5,12 +8,17 @@ import { money } from '../utils/format.ts'
 export function PaymentFields({
   student,
   suggestedFee,
+  joined,
+  months,
 }: {
   student?: Student
   suggestedFee?: number
+  joined: string
+  months?: number
 }) {
   const [fee, setFee] = React.useState(suggestedFee?.toString() ?? '')
-  const [amount, setAmount] = React.useState('')
+  const next = student && nextInstallment(student)
+  const [amount, setAmount] = React.useState(next?.remaining.toString() ?? '')
   const balance = student && student.fee !== null ? due(student) : null
   const paying = Number(amount) > 0
   return (
@@ -31,6 +39,12 @@ export function PaymentFields({
             <small>Leave blank to set later. Enter 0 for a free course.</small>
           )}
         </label>
+      )}
+      {next && (
+        <div className="summary">
+          Next installment · {money(next.remaining)} due {date(next.date)}
+          <small>Adjust the amount to make a partial or advance payment.</small>
+        </div>
       )}
       <label>
         {balance === null
@@ -56,6 +70,14 @@ export function PaymentFields({
             <option>Bank transfer</option>
           </select>
         </label>
+      )}
+      {!student && (
+        <PlanFields
+          balance={Number(fee) - Number(amount)}
+          joined={joined}
+          months={months}
+          deposit={paying}
+        />
       )}
     </>
   )

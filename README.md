@@ -63,6 +63,8 @@ Visit http://127.0.0.1:5173. Run `npm run build` after UI changes and refresh. T
 
 - Select **Add student** to enroll someone in one course. Fees and payments are optional at enrollment. Leave the fee blank to set it later under **Payments**, or enter zero for a free course. Enter amounts in whole rupees. Ten-digit numbers use +91. Include the country code for other numbers.
 - Select a student’s name to open their dashboard. Record one attendance status per date in India time. Saving again corrects that date.
+- At registration, select **Pay in monthly installments** to split the fee after any initial payment. Choose 1–36 monthly payments and a first due date. The suggested date is the joining date, or one month later if a deposit is paid. The first installments absorb any extra rupees. Shorter months use their last day when needed.
+- Check each student's schedule in their profile. Payments apply to the oldest unpaid installment first. The payment form suggests the next amount and accepts partial or advance payments. Scheduling does not collect money automatically.
 - Record payments in the dashboard. Print or save each receipt as PDF. WhatsApp opens a text receipt for review and manual sending. Demo students open the recipient picker.
 - Set progress to 100% to mark completion. Add exam results as marks earned and maximum marks.
 
