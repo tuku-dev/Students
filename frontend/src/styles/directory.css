@@ -1,0 +1,133 @@
+.box,
+.panel,
+dialog {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px #2a3f5409;
+}
+.c0 {
+  background: #e7edf3;
+  color: var(--navy);
+}
+.c1,
+em {
+  background: var(--mint);
+  color: var(--action);
+}
+.c2,
+.pending {
+  background: #fff3dc;
+  color: #915407;
+}
+.c3 {
+  background: #e5f1ff;
+  color: #226795;
+}
+.c4 {
+  background: #fce9e7;
+  color: var(--red);
+}
+.box {
+  overflow: hidden;
+}
+.box section {
+  padding: 14px 18px;
+}
+.search {
+  position: relative;
+}
+.search svg {
+  position: absolute;
+  left: 12px;
+  color: #73879c;
+}
+.search input {
+  padding-left: 40px;
+  width: 225px;
+}
+.box input,
+.box select,
+.pager button {
+  font-size: 13px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  color: #40576c;
+}
+th,
+td {
+  padding: 10px 12px;
+  border-block: 1px solid #e6e9ed;
+  white-space: nowrap;
+}
+th {
+  background: var(--subtle);
+  font-weight: 600;
+  font-size: 12px;
+}
+td:first-child,
+th:first-child {
+  padding-left: 23px;
+}
+td button {
+  padding: 0;
+  text-align: left;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 500;
+}
+td:last-child button {
+  color: #73879c;
+  padding: 5px;
+}
+.avatar {
+  border-radius: 50%;
+  font-size: 13px;
+}
+.bar > div {
+  width: 6vw;
+  min-width: 54px;
+  background: #e6e9ed;
+  border-radius: 10px;
+}
+.bar i {
+  background: var(--blue);
+  height: 6px;
+}
+.bar i.complete {
+  background: var(--accent);
+}
+em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+em:before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+.pager span {
+  margin-right: auto;
+  font-size: 13px;
+}
+.pager button {
+  padding: 7px 11px;
+}
+center {
+  padding: 40px;
+}

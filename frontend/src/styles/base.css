@@ -1,0 +1,64 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    'Helvetica Neue', Roboto, Arial, 'Droid Sans', 'Liberation Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.47;
+  color: var(--navy);
+  background: var(--workspace);
+}
+button,
+input,
+select,
+a {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+button,
+a,
+select,
+tr {
+  cursor: pointer;
+}
+button,
+a,
+section,
+header,
+strong,
+footer,
+.bar,
+.right,
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button,
+a {
+  font-weight: 400;
+  text-decoration: none;
+}
+button:hover,
+tr:hover {
+  background: var(--subtle);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+input:focus,
+select:focus {
+  border-color: var(--accent);
+}

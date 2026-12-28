@@ -3,17 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/app.tsx --bundle --minify --outfile=dist/app.js",
+    "build": "esbuild src/main.tsx --bundle --minify --outfile=dist/app.js",
     "start": "node serve.mjs",
-    "dev": "npm run build && npm start"
+    "dev": "npm run build && npm start",
+    "test": "esbuild tests/students.test.tsx --bundle --platform=node --format=esm --packages=external --outfile=dist/students.test.mjs && node dist/students.test.mjs"
   },
   "dependencies": {
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2"
   }
 }

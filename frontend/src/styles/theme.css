@@ -1,0 +1,18 @@
+:root {
+  --navy: #2a3f54;
+  --nav-active: #354e67;
+  --nav-text: #e7edf3;
+  --accent: #1abb9c;
+  --action: #087c69;
+  --action-hover: #066454;
+  --mint: #def5ef;
+  --workspace: #f7f7f7;
+  --toolbar: #ededed;
+  --surface: #fff;
+  --line: #d9dee4;
+  --muted: #53697d;
+  --subtle: #f1f5f7;
+  --blue: #3498db;
+  --gold: #f39c12;
+  --red: #c0392b;
+}

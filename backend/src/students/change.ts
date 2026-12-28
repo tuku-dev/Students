@@ -1,4 +1,4 @@
-import { today, due, type Student } from '../../shared/model.ts'
+import { today, due, type Student } from '../../../shared/model.ts'
 export function change(
   old: Student | undefined,
   data: Record<string, string>,

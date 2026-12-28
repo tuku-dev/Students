@@ -2,8 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Readable } from 'node:stream'
 import { due, rate, today } from '../../shared/model.ts'
-process.argv.push('--demo')
-const { server } = await import('../src/server.ts')
+import { createApp } from '../src/app.ts'
+
+const server = await createApp(3000, true)
+
 function request(
   body: unknown,
   status = 200,
@@ -14,7 +16,7 @@ function request(
       method: 'POST',
       url: '/api',
       headers: {
-        host: '127.0.0.1:' + (process.env.PORT || 3000),
+        host: '127.0.0.1:3000',
         origin,
         'content-type': 'application/json',
       },

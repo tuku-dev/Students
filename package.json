@@ -6,9 +6,9 @@
     "dev": "node dev.mjs",
     "demo": "node dev.mjs --demo",
     "build": "npm --prefix frontend run build",
-    "test": "npm --prefix backend test",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
     "check": "tsc --noEmit",
-    "format": "prettier --write frontend/src backend/src backend/tests shared dev.mjs frontend/serve.mjs",
+    "format": "prettier --write frontend/src frontend/tests backend/src backend/tests shared dev.mjs frontend/serve.mjs",
     "version:patch": "npm version patch --no-git-tag-version --ignore-scripts"
   },
   "devDependencies": {

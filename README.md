@@ -2,6 +2,16 @@
 
 A local student management app for one administrator. The React frontend and Node.js API are independent npm projects. Keep both directories alongside `shared/`, which contains the TypeScript record definition and calculation helpers.
 
+## Project structure
+
+- `frontend/src/main.tsx` mounts React. `app.tsx` composes the workspace.
+- `frontend/src/layout/` contains the sidebar and header. Shared UI and formatting helpers live in `components/` and `utils/`.
+- `frontend/src/students/` contains the directory, dashboard, forms and receipts. `useStudents.ts` manages state and `api.ts` handles requests.
+- `frontend/src/styles/index.css` imports styles in cascade order.
+- `backend/src/server.ts` starts the server. `app.ts` connects the HTTP handler in `http/` to the MongoDB or demo store in `storage/`.
+- `backend/src/students/change.ts` validates and applies student updates.
+- `shared/model.ts` defines the student record and calculations used on both sides.
+
 ## Setup
 
 Use Node.js 24.10+ and npm. From the repository root, install dependencies separately.
@@ -57,7 +67,7 @@ Both servers bind to loopback. Anyone with local access can read and change all 
 
 ## Checks
 
-Run `npm test` for in-memory API tests, `npm run check` for TypeScript checks and `npm run format` for Prettier. To verify persistence, enroll a fictional student in MongoDB mode, restart the API and refresh the directory.
+Run `npm test` for in-memory API tests in `backend/tests/` and React rendering tests in `frontend/tests/`, `npm run check` for TypeScript checks and `npm run format` for Prettier. To verify persistence, enroll a fictional student in MongoDB mode, restart the API and refresh the directory.
 
 ## Versioning
 

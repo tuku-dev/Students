@@ -1,0 +1,80 @@
+@media print {
+  aside,
+  main,
+  dialog section button,
+  dialog section a {
+    display: none;
+  }
+  dialog:modal {
+    position: static;
+    width: 100%;
+    border: none;
+  }
+  dialog::backdrop {
+    background: white;
+  }
+}
+@media (max-width: 1100px) {
+  .charts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metrics button {
+    padding: 4px 7%;
+  }
+}
+@media (max-width: 950px) {
+  main {
+    margin: 0;
+  }
+  article {
+    width: 94%;
+  }
+}
+@media (max-width: 760px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 15px;
+  }
+  .metrics button:nth-child(3) {
+    border: 0;
+  }
+  .distribution {
+    max-width: 420px;
+    margin: auto;
+  }
+}
+@media (max-width: 600px) {
+  .box section {
+    padding: 12px;
+  }
+  .search,
+  .search input,
+  .box select {
+    width: 100%;
+  }
+  header b {
+    display: none;
+  }
+  .heading h1 {
+    font-size: 20px;
+  }
+  .heading .primary {
+    padding: 10px;
+    font-size: 13px;
+  }
+  dialog {
+    padding: 16px;
+  }
+  .panel {
+    padding-inline: 12px;
+  }
+  .panel-title h3 {
+    font-size: 16px;
+  }
+  .column small {
+    font-size: 10px;
+  }
+}
