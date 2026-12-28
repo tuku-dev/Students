@@ -1,0 +1,60 @@
+# Classfolio
+
+A local student management app for one administrator. The React frontend and Node.js API are independent npm projects. Keep both directories alongside `shared/`, which contains the TypeScript record definition and calculation helpers.
+
+## Setup
+
+Use Node.js 24.10+ and npm. From the repository root, install dependencies separately.
+
+```sh
+npm install --prefix backend
+npm install --prefix frontend
+npm install
+```
+
+The root installation supplies optional formatting and type-checking tools.
+
+## Start both services
+
+With MongoDB running, use one command from the repository root.
+
+```sh
+npm run dev
+```
+
+The API starts first on port 3000. Once it is listening, the launcher builds and serves the frontend at http://127.0.0.1:5173. Press Ctrl+C to stop both. Use `npm run demo` for the same sequence with temporary sample data and no MongoDB.
+
+## Run the backend separately
+
+With MongoDB running locally, start the API in one terminal.
+
+```sh
+npm --prefix backend start
+```
+
+The default connection is `mongodb://127.0.0.1:27017/classfolio`. To change it, set the backend environment variable `MONGODB_URI` including a database name. Keep credentials out of source control.
+
+To explore with fictional students without MongoDB, use `npm --prefix backend run demo` instead. Data resets when the API stops. Both modes listen at http://127.0.0.1:3000/api.
+
+## Run the frontend separately
+
+In a second terminal, build and serve the UI.
+
+```sh
+npm --prefix frontend run dev
+```
+
+Visit http://127.0.0.1:5173. Run `npm run build` after UI changes and refresh. To serve a previously built bundle use `npm --prefix frontend start`.
+
+## Use the app
+
+- Select **Add student** to enroll someone in one course. Enter fees in whole rupees. Ten-digit numbers use +91. Include the country code for other numbers.
+- Select a student’s name to open their dashboard. Record one attendance status per date in India time. Saving again corrects that date.
+- Record payments in the dashboard. Print or save each receipt as PDF. WhatsApp opens a text receipt for review and manual sending. Demo students open the recipient picker.
+- Set progress to 100% to mark completion. Add exam results as marks earned and maximum marks.
+
+Both servers bind to loopback. Anyone with local access can read and change all records. Use sample data until authentication, access controls and backups are in place.
+
+## Checks
+
+Run `npm test` for in-memory API tests, `npm run check` for TypeScript checks and `npm run format` for Prettier. To verify persistence, enroll a fictional student in MongoDB mode, restart the API and refresh the directory.

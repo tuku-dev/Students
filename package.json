@@ -1,0 +1,18 @@
+{
+  "name": "classfolio-root",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "demo": "node dev.mjs --demo",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix backend test",
+    "check": "tsc --noEmit",
+    "format": "prettier --write frontend/src backend/src backend/tests shared dev.mjs frontend/serve.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "typescript": "^5.9",
+    "prettier": "^3"
+  }
+}

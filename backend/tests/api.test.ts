@@ -1,0 +1,98 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { Readable } from 'node:stream'
+import { due, rate, today } from '../../shared/model.ts'
+process.argv.push('--demo')
+const { server } = await import('../src/server.ts')
+function request(
+  body: unknown,
+  status = 200,
+  origin = 'http://127.0.0.1:5173',
+): Promise<any> {
+  return new Promise((resolve, reject) => {
+    const req = Object.assign(Readable.from([JSON.stringify(body)]), {
+      method: 'POST',
+      url: '/api',
+      headers: {
+        host: '127.0.0.1:' + (process.env.PORT || 3000),
+        origin,
+        'content-type': 'application/json',
+      },
+    })
+    server.emit('request', req, {
+      setHeader() {},
+      writeHead(n: number) {
+        if (n !== status) reject(Error('Unexpected status ' + n))
+      },
+      end(data: string) {
+        resolve(JSON.parse(data))
+      },
+    })
+  })
+}
+const enrollment = {
+  action: 'Enroll',
+  date: today(),
+  fee: 500,
+  name: 'Test Student',
+  course: 'Math',
+  phone: '9000000000',
+}
+test('enrollment validates date and phone and restricts browser origins', async () => {
+  await request({ ...enrollment, phone: '123' }, 400)
+  await request({ ...enrollment, date: '2025-02-30' }, 400)
+  await request(enrollment, 403, 'https://example.org')
+  const s = await request(enrollment)
+  assert.equal(s.phone, '919000000000')
+})
+test('attendance corrections replace the day and stale edits fail', async () => {
+  const s = await request(enrollment)
+  const mark = {
+    action: 'Attendance',
+    date: today(),
+    id: s._id,
+    version: 0,
+    status: 'Absent',
+  }
+  assert.equal(rate(await request(mark)), '0%')
+  await request(mark, 409)
+  const corrected = await request({ ...mark, version: 1, status: 'Present' })
+  assert.equal(rate(corrected), '100%')
+  assert.equal(Object.keys(corrected.attendance).length, 1)
+})
+test('partial payments preserve receipt balances and prevent overpayment', async () => {
+  const s = await request(enrollment)
+  const pay = {
+    action: 'Payment',
+    date: today(),
+    id: s._id,
+    version: 0,
+    amount: 300,
+    method: 'Cash',
+  }
+  const a = await request(pay)
+  assert.equal(due(a), 200)
+  await request({ ...pay, version: 1 }, 400)
+  const b = await request({ ...pay, version: 1, amount: 200 })
+  assert.equal(due(b), 0)
+  assert.equal(b.payments[1].balance, 200)
+  assert.notEqual(b.payments[1].id, b.payments[0].id)
+})
+test('exam scores and course completion respect limits', async () => {
+  const s = await request(enrollment)
+  const exam = {
+    action: 'Result',
+    date: today(),
+    id: s._id,
+    version: 0,
+    title: 'Final',
+    total: 50,
+    score: 51,
+  }
+  await request(exam, 400)
+  const a = await request({ ...exam, score: 40 })
+  assert.equal(a.results[0].score, 40)
+  const update = { action: 'Progress', id: s._id, version: 1, progress: 100 }
+  await request({ ...update, progress: 101 }, 400)
+  assert.equal((await request(update)).progress, 100)
+})

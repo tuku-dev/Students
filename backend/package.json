@@ -1,0 +1,13 @@
+{
+  "name": "classfolio-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "demo": "node src/server.ts --demo",
+    "test": "node --test --test-isolation=none tests/*.test.ts"
+  },
+  "dependencies": {
+    "mongodb": "^6.17.0"
+  }
+}

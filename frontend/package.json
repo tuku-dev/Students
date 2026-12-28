@@ -1,0 +1,19 @@
+{
+  "name": "classfolio-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/app.tsx --bundle --minify --outfile=dist/app.js",
+    "start": "node serve.mjs",
+    "dev": "npm run build && npm start"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}
