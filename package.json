@@ -16,5 +16,5 @@
     "prettier": "^3",
     "typescript": "^5.9"
   },
-  "version": "1.0.2"
+  "version": "1.0.3"
 }
